@@ -1,0 +1,268 @@
+/* Core Configurations */
+:root {
+    --bg-main: #121212;
+    --bg-card: #1e1e1e;
+    --bg-nav: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #aaaaaa;
+    --mc-green: #55FF55;
+    --mc-blue: #55FFFF;
+    --border-color: #333333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+/* Navbar Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 10%;
+    background-color: var(--bg-nav);
+    border-bottom: 4px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .logo {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1.2rem;
+    color: var(--mc-green);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 2rem;
+}
+
+.nav-links a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--mc-blue);
+}
+
+/* Hero Landing Section */
+.hero-section {
+    padding: 8rem 10% 6rem 10%;
+    background: radial-gradient(circle at center, #1b261b 0%, var(--bg-main) 70%);
+    border-bottom: 4px solid var(--border-color);
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero-content .subtitle {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.8rem;
+    color: var(--mc-blue);
+    margin-bottom: 1rem;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+.hero-content .description {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+}
+
+/* UI Buttons & Controls */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 0; /* Boxy aesthetic */
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--mc-green);
+    color: #000000;
+    border: 3px solid #77ff77;
+}
+
+.btn-primary:hover {
+    background-color: #3cd93c;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 3px solid var(--border-color);
+    margin-left: 1rem;
+}
+
+.btn-secondary:hover {
+    border-color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+/* Portfolio Work Showcases */
+.portfolio-section, .about-section, .contact-section {
+    padding: 5rem 10%;
+    border-bottom: 4px solid var(--border-color);
+}
+
+.section-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 6px;
+    background-color: var(--mc-green);
+    margin-top: 0.75rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 3px solid var(--border-color);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--mc-blue);
+}
+
+.card-image {
+    height: 200px;
+    background-color: #333333; /* Placeholder color before adding custom screenshots */
+    background-size: cover;
+    background-position: center;
+}
+
+/* Feel free to swap these background links out with actual screenshots of your work */
+.project-1 { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://placehold.co/600x400/2c3e50/ffffff?text=Cyberpunk+Spawn'); }
+.project-2 { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://placehold.co/600x400/27ae60/ffffff?text=Medieval+Kingdom'); }
+.project-3 { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://placehold.co/600x400/8e44ad/ffffff?text=Texture+Pack'); }
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-content h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-content p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    background-color: #2a2a2a;
+    font-size: 0.8rem;
+    color: var(--mc-blue);
+    font-weight: 600;
+}
+
+/* About Layout */
+.about-container {
+    max-width: 800px;
+}
+
+.about-container p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+/* Interactive Contact Form */
+.contact-form {
+    max-width: 600px;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--bg-card);
+    border: 3px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--mc-green);
+}
+
+.form-submit {
+    border: none;
+    width: 100%;
+}
+
+/* Footer layout */
+.footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--bg-nav);
+    color: #666666;
+    font-size: 0.85rem;
+}
+
+/* Responsive Scaling Override */
+@media (max-width: 768px) {
+    .navbar { padding: 1rem 5%; }
+    .nav-links { display: none; } /* Standard collapse for simplified custom scaling */
+    .hero-content h1 { font-size: 2.2rem; }
+    .portfolio-section, .about-section, .contact-section { padding: 4rem 5%; }
+}
